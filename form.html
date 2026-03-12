@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário</title>
+</head>
+
+<body>
+
+    <form id="cadastro">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required>
+        <button type="submit">Enviar</button>
+    </form>
+    <p id="status"></p>
+
+    <script>
+        const form = document.getElementById("cadastro"); // Capturando elementos, a serem monitorados
+        const status = document.getElementById("status");
+
+        form.addEventListener("submit", (event) => {  // Crio um monitor para o evento submit
+            event.preventDefault(); // Impede o envio padrão do formulário
+            const nome = document.getElementById("nome").value; // Nova variável para receber o nome
+            status.innerText = "Usuário " + nome + " cadastrado com sucesso!";
+            cadastro.hidden = true  // Esconde o formulário
+        });
+    </script>
+
+</body>
+
+</html>
